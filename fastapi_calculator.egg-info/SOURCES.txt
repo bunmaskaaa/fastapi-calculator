@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+setup.cfg
+app/__init__.py
+app/logging_config.py
+app/main.py
+app/operations.py
+fastapi_calculator.egg-info/PKG-INFO
+fastapi_calculator.egg-info/SOURCES.txt
+fastapi_calculator.egg-info/dependency_links.txt
+fastapi_calculator.egg-info/top_level.txt

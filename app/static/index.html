@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>FastAPI Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 40px; max-width: 700px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    input, select, button { padding: 8px; margin: 4px 0; width: 100%; }
+    .result { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>FastAPI Calculator</h1>
+  <div class="card">
+    <label>Operation</label>
+    <select id="op">
+      <option value="add">Add (a + b)</option>
+      <option value="subtract">Subtract (a - b)</option>
+      <option value="multiply">Multiply (a × b)</option>
+      <option value="divide">Divide (a ÷ b)</option>
+      <option value="power">Power (a ^ b)</option>
+      <option value="root">Root (√a)</option>
+    </select>
+    <label>a</label>
+    <input id="a" type="number" step="any" />
+    <label>b (ignored for Root)</label>
+    <input id="b" type="number" step="any" />
+    <button id="go">Calculate</button>
+    <p class="result" id="out">Result will appear here.</p>
+  </div>
+  <p><a href="/docs" target="_blank">Open Swagger UI</a></p>
+
+  <script>
+    document.getElementById('go').addEventListener('click', async () => {
+      const op = document.getElementById('op').value;
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+
+      let body;
+      if (op === 'root') {
+        body = { a };
+      } else {
+        body = { a, b };
+      }
+      const res = await fetch(`/${op}`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      document.getElementById('out').textContent =
+        res.ok ? `Result: ${data.result}` : `Error: ${data.detail}`;
+    });
+  </script>
+</body>
+</html>
